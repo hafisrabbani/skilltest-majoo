@@ -1,0 +1,80 @@
+{% extends "layout/main.twig" %}
+
+{% block title %}List User{% endblock %}
+
+{% block content %}
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            List User
+        </div>
+
+        <div class="card-body">
+            <table class="table table-bordered table-striped" id="userTable">
+                <thead>
+                <tr>
+                    <th width="60">ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th width="100">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td colspan="4" class="text-center text-muted">
+                        Loading data...
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            $.ajax({
+                url: "/api/users",
+                method: "GET",
+                dataType: "json",
+                success: function (res) {
+                    let rows = '';
+
+                    if (res.data && res.data.length > 0) {
+                        res.data.forEach(function (user) {
+                            rows += `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${user.name}</td>
+                            <td>${user.email}</td>
+                            <td>
+                                <a href="/users/${user.id}" class="btn btn-sm btn-outline-primary">
+                                    Detail
+                                </a>
+                            </td>
+                        </tr>
+                    `;
+                        });
+                    } else {
+                        rows = `
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            No data
+                        </td>
+                    </tr>
+                `;
+                    }
+
+                    $('#userTable tbody').html(rows);
+                },
+                error: function () {
+                    $('#userTable tbody').html(`
+                <tr>
+                    <td colspan="4" class="text-center text-danger">
+                        Failed to load data
+                    </td>
+                </tr>
+            `);
+                }
+            });
+        });
+    </script>
+{% endblock %}

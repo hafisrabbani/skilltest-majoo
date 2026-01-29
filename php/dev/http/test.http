@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:8080
+
+### Register User
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "name": "yanto rebels",
+  "email": "rr@example.com"
+}
+
+###
+
+### List Users
+GET {{baseUrl}}/api/users
+Accept: application/json
+
+###
+
+### Detail User
+GET {{baseUrl}}/api/users/1
+Accept: application/json

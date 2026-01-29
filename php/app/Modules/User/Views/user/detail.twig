@@ -1,0 +1,43 @@
+{% extends "layout/main.twig" %}
+
+{% block title %}User Detail{% endblock %}
+
+{% block content %}
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            User Detail
+        </div>
+
+        <div class="card-body" id="detail">
+            <p class="text-muted">Loading...</p>
+        </div>
+
+        <div class="card-footer">
+            <a href="/users" class="btn btn-secondary btn-sm">Back</a>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            const userId = {{ id }};
+
+            $.ajax({
+                url: "/api/users/" + userId,
+                method: "GET",
+                dataType: "json",
+                success: function (user) {
+                    $('#detail').html(`
+                <p><strong>ID:</strong> ${user.id}</p>
+                <p><strong>Name:</strong> ${user.name}</p>
+                <p><strong>Email:</strong> ${user.email}</p>
+            `);
+                },
+                error: function () {
+                    $('#detail').html(`
+                <p class="text-danger">Failed to load user</p>
+            `);
+                }
+            });
+        });
+    </script>
+{% endblock %}
